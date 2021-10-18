@@ -45,6 +45,103 @@ The Axilrod–Teller potential is a three-body potential that results from a thi
 London dispersion interactions (instantaneous induced dipole-induced dipole)
 
 <img src="https://render.githubusercontent.com/render/math?math=e^{i \pi} = -1">
+<dd><span class="mwe-math-element"><span class="mwe-math-mathml-inline mwe-math-mathml-a11y" style="display: none;"><math xmlns="http://www.w3.org/1998/Math/MathML" alttext="{\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}">
+  <semantics>
+    <mrow class="MJX-TeXAtom-ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <msub>
+          <mi>V</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mi>i</mi>
+            <mi>j</mi>
+            <mi>k</mi>
+          </mrow>
+        </msub>
+        <mo>=</mo>
+        <msub>
+          <mi>E</mi>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mn>0</mn>
+          </mrow>
+        </msub>
+        <mrow>
+          <mo>[</mo>
+          <mrow class="MJX-TeXAtom-ORD">
+            <mfrac>
+              <mrow>
+                <mn>1</mn>
+                <mo>+</mo>
+                <mn>3</mn>
+                <mi>cos</mi>
+                <mo>⁡<!-- ⁡ --></mo>
+                <msub>
+                  <mi>γ<!-- γ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>i</mi>
+                  </mrow>
+                </msub>
+                <mi>cos</mi>
+                <mo>⁡<!-- ⁡ --></mo>
+                <msub>
+                  <mi>γ<!-- γ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>j</mi>
+                  </mrow>
+                </msub>
+                <mi>cos</mi>
+                <mo>⁡<!-- ⁡ --></mo>
+                <msub>
+                  <mi>γ<!-- γ --></mi>
+                  <mrow class="MJX-TeXAtom-ORD">
+                    <mi>k</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+              <msup>
+                <mrow>
+                  <mo>(</mo>
+                  <mrow>
+                    <msub>
+                      <mi>r</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>i</mi>
+                        <mi>j</mi>
+                      </mrow>
+                    </msub>
+                    <msub>
+                      <mi>r</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>j</mi>
+                        <mi>k</mi>
+                      </mrow>
+                    </msub>
+                    <msub>
+                      <mi>r</mi>
+                      <mrow class="MJX-TeXAtom-ORD">
+                        <mi>i</mi>
+                        <mi>k</mi>
+                      </mrow>
+                    </msub>
+                  </mrow>
+                  <mo>)</mo>
+                </mrow>
+                <mrow class="MJX-TeXAtom-ORD">
+                  <mn>3</mn>
+                </mrow>
+              </msup>
+            </mfrac>
+          </mrow>
+          <mo>]</mo>
+        </mrow>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">{\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}</annotation>
+  </semantics>
+</math></span><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/2cdc6b041a7597e2ac209a26987f2123daeea921" class="mwe-math-fallback-image-inline" aria-hidden="true" style="vertical-align: -3.171ex; width:36.723ex; height:7.509ex;" alt="
+V_{ijk}= E_{0} \left[
+\frac{1 + 3 \cos\gamma_{i} \cos\gamma_{j} \cos\gamma_{k}}{\left( r_{ij} r_{jk} r_{ik} \right)^3}
+\right]
+"></span></dd>
 
 <img src="https://render.githubusercontent.com/render/math?math=
 {\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}V_{ijk}= E_{0} \left[\frac{1 + 3 \cos\gamma_{i} \cos\gamma_{j} \cos\gamma_{k}}{\left( r_{ij}r_{jk} r_{ik}\right)^3}\right]">
