@@ -73,9 +73,21 @@ const = 1./(np.sqrt(2*np.pi))
 xJ  = (const/wdr) * np.exp(-0.5*( x[:, None]-ds_ij[None, :])**2/wdr**2) # of size (ngx, nb)
 yK  = (const/wdr) * np.exp(-0.5*( x[:, None]-ds_ik[None, :])**2/wdr**2) # of size (ngx, nb)
 aJK = (const/wda) * np.exp(-0.5*(xa[:, None]-a_ijk[None, :])**2/wda**2) # size: (nga, nb)
-x3 = (zs0[ia0]*zs0[jas]*zs0[kas]) * np.einsum('xj,yj,aj->xyaj', xJ, yK, aJK) 
+x3 =  * np.einsum('xj,yj,aj->xyaj', xJ, yK, aJK) 
 ```
-
+where,
+```python
+a_ijk = ang3[(ias, jas, kas)]
+ca_ijk = cos3[(ias, jas, kas)]
+ca_jik = cos3[(jas, ias, kas)]
+ca_kij = cos3[(kas, ias, jas)]
+ds_ij = rs0[(ias, jas)]
+ds_ik = rs0[(ias, kas)]
+ds_jk = rs0[(jas, kas)]
+scale = 1.0 # in the original Axilrod–Teller potential, scale=3.0
+prefactor = (zs0[ia0]*zs0[jas]*zs0[kas])
+prefactor *= (1. + scale*ca_ijk*ca_jik*ca_kij)/(ds_ij*ds_jk*ds_ik)**3
+```
 At last, combine (sum up) the 3-body terms of the same type, as indicated by (Z_I, Z_J, Z_K),
 ```python
 x3new = np.zeros((len(zsu2), ngx,ngx,nga))
