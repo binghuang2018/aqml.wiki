@@ -61,9 +61,19 @@ V_{ijk}= E_{0} \left[
 \right]
 "> 
 
-where $r_{ij}$ is the distance between atoms `i` and `j`, and `\gamma _{i}` is the angle between the vectors `r_{ij}` and `r_{ik}`. 
+where $r_{ij}$ is the distance between atoms `i` and `j`, and `\gamma_{i}` is the angle between the vectors `r_{ij}` and `r_{ik}`. 
 The coefficient `E_{0}` is positive and of the order `V\alpha^{3}`, where `V` is 
-the ionization energy and `\alpha` is the mean atomic polarizability; the exact value of `E_{0}` depends on the magnitudes of the dipole matrix elements and on the energies of the `p` orbitals [https://en.wikipedia.org/wiki/Axilrod%E2%80%93Teller_potential].
+the ionization energy and `\alpha` is the mean atomic polarizability; the exact value of `E_{0}` depends on the magnitudes of the dipole matrix elements and on the energies of the `p` orbitals ([from wikipedia] (https://en.wikipedia.org/wiki/Axilrod%E2%80%93Teller_potential)).
+
+To vectorize the 3-body feature generation, we need to define a few arrays first:
+```python
+iats = np.arange(na) # na: total number of atoms of this molecule
+atsr = iats[ np.logical_and(ds0[ia0]<=rcut, iats!=ia0) ]
+atsp = np.array(list(itl.combinations(atsr, 2)), dtype=np.int32)
+ias  =  np.array([ia0]*len(atsp), dtype=np.int32)
+jas = atsp[:,0]; kas = atsp[:,1]
+```
+`(i|j|k)as` in particular.
 
 
 ```python
@@ -93,5 +103,5 @@ At last, combine (sum up) the 3-body terms of the same type, as indicated by (Z_
 x3new = np.zeros((len(zsu2), ngx,ngx,nga))
 for zj,zk in zsu2:
     ft = np.logical_or(np.logical_and(zs0[jas]==zj,zs0[kas]==zk), np.logical_and(zs0[jas]==zk,zs0[kas]==zj))
-    x3new[ zsp.index((zj,zk)) ] = fun('xyaj->xya', x3[:,:,:, ft])
+    x3new[ zsu2.index((zj,zk)) ] = fun('xyaj->xya', x3[:,:,:, ft])
 ```
