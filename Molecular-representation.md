@@ -6,14 +6,14 @@ MBR is perhaps the most popular type of representation, among the many variants 
 ## BAML
 [Todo]
 
-## atomic Spectrum of Axilrod–Teller-Muto potential (aSLATM)
+## atomic Spectrum of Axilrod-Teller-Muto potential (aSLATM)
 Several versions of SLATM are available. The most concise \& vectorized version is obtained through `numpy` \& `itertools`. Take as an example the generation of aSLATM for an atom with atomic index `ia0`.
 
 The prerequisite is to generate all possible types of many-body terms, each being characterized by a tuple of Z's. I.e., the unique 1-body terms are:
 ```python
-zsu1 = [ (zi,) for zi in np.unique(zs) ]
+zsu1 = [ (zi,) for zi in np.unique(zs0) ]
 ```
-Similarly, for 2- \& 3-body terms, the associated types are
+where `zs0` is the list of nuclear charges of the atoms in the molecule. Similarly, for 2- \& 3-body terms, the associated types are
 ```python
 import itertools as ilt
 zsu2 = list(itl.combinations_with_replacement(zsu1, 2))
