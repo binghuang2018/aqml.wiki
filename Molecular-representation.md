@@ -47,7 +47,7 @@ xJ  = (zs0[ia0]*zs0[jas]) * (const/wdr)*np.exp(-0.5*( x[:, None]-ds_ij[None, :])
 then sum up the same atomic pair indicated by (Z_I, Z_J):
 ```
 x1new = np.zeros((len(zsu1), ngx)) # ngx: number of grids along the x-axis
-for jz, zj in enumerate(zsu1):
+for jz, (zj,) in enumerate(zsu1):
     x1new[jz] += np.einsum('xi->x', xJ[:, zj==zs[jas]])
 ```
 Note that for the case of `zs[ia0]=6`, the 2-body term `(6,1)` is present, while the type `(1,6)` is not.
@@ -78,11 +78,8 @@ x3 = prefactor * (zs0[ia0]*zs0[jas]*zs0[kas]) * np.einsum('xj,yj,aj->xyaj', xJ, 
 
 At last, combine (sum up) the 3-body terms of the same type, as indicated by (Z_I, Z_J, Z_K),
 ```python
-x3new = np.zeros((nzp, ngx,ngx,nga))
-for zj,zk in zsp:
-    ft_jk = np.logical_and(zs0[jas]==zj,zs0[kas]==zk)
-    ft_kj = np.logical_and(zs0[jas]==zk,zs0[kas]==zj)
-    lbs.append( (zj,zk) )
-    ft = np.logical_or(ft_jk, ft_kj)
+x3new = np.zeros((len(zsu2), ngx,ngx,nga))
+for zj,zk in zsu2:
+    ft = np.logical_or(np.logical_and(zs0[jas]==zj,zs0[kas]==zk), np.logical_and(zs0[jas]==zk,zs0[kas]==zj))
     x3new[ zsp.index((zj,zk)) ] = fun('xyaj->xya', x3[:,:,:, ft])
 ```
