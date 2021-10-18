@@ -25,20 +25,20 @@ zsu1 = [ (1,), (6,) ]
 zsu2 = [(1, 1), (1, 6), (6, 6)]
 zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6), (6, 6, 6)]
 ```
-For the aSLATM, things are a little different: since we've already got the type of the first (or central) atom, i.e., `zs[ia0]`, we need only to know the the types of at most 2 remaining atoms, therefore, for the exemplified molecule `cxhy`,
+For aSLATM, things are a little different: since we've already got the type of the first (or central) atom, i.e., `zs[ia0]`, we need only to know the the types of at most 2 remaining atoms, therefore, for the exemplified molecule `cxhy`, 2/3-body terms (`mbs2`/`mbs3`)
 ```python
-zsu2 = [ (1,), (6,) ]
-zsu3 = [(1, 1), (1, 6), (6, 6)]
+mbs2 = [ (1,), (6,) ]
+mbs3 = [(1, 1), (1, 6), (6, 6)]
 ```
 And for `H` atom, the complete set of many-body terms are
 ```python
-zsu2 = [ (1, 1), (1, 6) ]
-zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6)]
+mbs2 = [ (1, 1), (1, 6) ]
+mbs3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6)]
 ```
 while for `C` atom,
 ```python
-zsu2 = [ (6, 1), (6, 6) ]
-zsu3 = [(6, 1, 1), (6, 1, 6), (6, 6, 6)]
+mbs2 = [ (6, 1), (6, 6) ]
+mbs3 = [(6, 1, 1), (6, 1, 6), (6, 6, 6)]
 ```
 Apparently, the type `(1,1,6)` is equiv. to `(1,6,1)` \& `(6,1,6)` .eqv. `(6,6,1)`.
 
