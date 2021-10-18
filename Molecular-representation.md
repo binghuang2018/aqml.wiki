@@ -40,7 +40,7 @@ while for `C` atom,
 zsu2 = [ (6, 1), (6, 6) ]
 zsu3 = [(6, 1, 1), (6, 1, 6), (6, 6, 6)]
 ```
-Apparently, the type `(1,1,6)` is equiv. to `(1,6,1)` \& `(6,1,6) .eqv. `(6,6,1)`.
+Apparently, the type `(1,1,6)` is equiv. to `(1,6,1)` \& `(6,1,6)` .eqv. `(6,6,1)`.
 
 
 
