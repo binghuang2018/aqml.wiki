@@ -40,9 +40,7 @@ for jz, zj in enumerate(zsu1):
 Note that for the case of `zs[ia0]=6`, the 2-body term `(6,1)` is present, while the type `(1,6)` is not.
 
 ### 3-body terms
-
-The Axilrod–Teller potential is a three-body potential that results from a third-order perturbation correction to the attractive 
-London dispersion interactions (instantaneous induced dipole-induced dipole)
+For three-body terms, we use as the scaling factor the so-called Axilrod-Teller-Muto potential (resulting from a third-order perturbation correction to the attractive London dispersion interactions, i.e., instantaneous induced dipole-induced dipole):
 
 <img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/2cdc6b041a7597e2ac209a26987f2123daeea921" class="mwe-math-fallback-image-inline" aria-hidden="true" style="vertical-align: -3.171ex; width:36.723ex; height:7.509ex;" alt="
 V_{ijk}= E_{0} \left[
@@ -50,13 +48,9 @@ V_{ijk}= E_{0} \left[
 \right]
 "> 
 
-<img src="https://render.githubusercontent.com/render/math?math=
-{\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}V_{ijk}= E_{0} \left[\frac{1 + 3 \cos\gamma_{i} \cos\gamma_{j} \cos\gamma_{k}}{\left( r_{ij}r_{jk} r_{ik}\right)^3}\right]">
-
-where {\displaystyle r_{ij}}r_{ij} is the distance  between atoms {\displaystyle i}i and {\displaystyle j}j, and {\displaystyle \gamma _{i}}\gamma _{i} 
-is the angle between the vectors {\displaystyle \mathbf {r} _{ij}}\mathbf{r}_{ij} and {\displaystyle \mathbf {r} _{ik}}\mathbf{r}_{ik}. 
-The coefficient {\displaystyle E_{0}}E_{0} is positive and of the order {\displaystyle V\alpha ^{3}}V\alpha^{3}, where {\displaystyle V}V is 
-the ionization energy and {\displaystyle \alpha }\alpha  is the mean atomic polarizability; the exact value of {\displaystyle E_{0}}E_{0} depends on the magnitudes of the dipole matrix elements and on the energies of the {\displaystyle p}p orbitals.
+where $r_{ij}$ is the distance between atoms `i` and `j`, and `\gamma _{i}` is the angle between the vectors `r_{ij}` and `r_{ik}`. 
+The coefficient `E_{0}` is positive and of the order `V\alpha^{3}`, where `V` is 
+the ionization energy and `\alpha` is the mean atomic polarizability; the exact value of `E_{0}` depends on the magnitudes of the dipole matrix elements and on the energies of the `p` orbitals [https://en.wikipedia.org/wiki/Axilrod%E2%80%93Teller_potential].
 
 
 ```python
