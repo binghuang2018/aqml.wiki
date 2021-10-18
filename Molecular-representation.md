@@ -6,8 +6,8 @@ MBR is perhaps the most popular type of representation, among the many variants 
 ## BAML
 [Todo]
 
-## SLATM and aSLATM
-Several versions of SLATM are available. The most concise \& vectorized version is obtained through `numpy` \& `itertools`.
+## atomic Spectrum of Axilrod–Teller-Muto potential (aSLATM)
+Several versions of SLATM are available. The most concise \& vectorized version is obtained through `numpy` \& `itertools`. Take as an example the generation of aSLATM for an atom with atomic index `ia0`.
 
 The prerequisite is to generate all possible types of many-body terms, each being characterized by a tuple of Z's. I.e., the unique 1-body terms are:
 ```python
@@ -21,7 +21,7 @@ zsu3 = list(itl.combinations_with_replacement(zsu1, 3))
 ```
 E.g., for a molecule made up of `C` \& `H`, 
 ```python
-zsu1=[ (1,), (6,) ]
+zsu1 = [ (1,), (6,) ]
 zsu2 = [(1, 1), (1, 6), (6, 6)]
 zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6), (6, 6, 6)]
 ```
@@ -32,10 +32,11 @@ xJ  = (zs0[ia0]*zs0[jas]) * (const/wdr)*np.exp(-0.5*( x[:, None]-ds_ij[None, :])
 ```
 then sum up the same atomic pair indicated by (Z_I, Z_J):
 ```
-x1new = np.zeros((nza, ngx))
-for jz, zj in enumerate(zsa):
-    x1new[jz] += np.einsum('xi->x', xJ[:, zj==zs0[jas]])
+x1new = np.zeros((len(zsu1), ngx)) # ngx: number of grids along the x-axis
+for jz, zj in enumerate(zsu1):
+    x1new[jz] += np.einsum('xi->x', xJ[:, zj==zs[jas]])
 ```
+Note that for the case of `zs[ia0]=6`, the 2-body term `(6,1)` is present, while the type `(1,6)` is not.
 
 ### 3-body terms
 
