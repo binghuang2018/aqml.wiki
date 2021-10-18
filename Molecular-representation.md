@@ -11,7 +11,7 @@ Several versions of SLATM are available. The most concise \& vectorized version 
 
 The prerequisite is to generate all possible types of many-body terms, each being characterized by a tuple of Z's. I.e., the unique 1-body terms are:
 ```python
-zsu1 = list(np.unique(zs)) 
+zsu1 = [ (zi,) for zi in np.unique(zs) ]
 ```
 Similarly, for 2- \& 3-body terms, the associated types are
 ```python
@@ -25,6 +25,24 @@ zsu1 = [ (1,), (6,) ]
 zsu2 = [(1, 1), (1, 6), (6, 6)]
 zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6), (6, 6, 6)]
 ```
+For the aSLATM, things are a little different: since we've already got the type of the first (or central) atom, i.e., `zs[ia0]`, we need only to know the the types of at most 2 remaining atoms, therefore, for the exemplified molecule `cxhy`,
+```python
+zsu2 = [ (1,), (6,) ]
+zsu3 = [(1, 1), (1, 6), (6, 6)]
+```
+And for `H` atom, the complete set of many-body terms are
+```python
+zsu2 = [ (1, 1), (1, 6) ]
+zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6)]
+```
+while for `C` atom,
+```python
+zsu2 = [ (6, 1), (6, 6) ]
+zsu3 = [(6, 1, 1), (6, 1, 6), (6, 6, 6)]
+```
+Apparently, the type `(1,1,6)` is equiv. to `(1,6,1)` \& `(6,1,6) .eqv. `(6,6,1)`.
+
+
 
 ### 2-body terms
 ```python
