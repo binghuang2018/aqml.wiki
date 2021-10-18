@@ -9,10 +9,21 @@ Among the several categories of representation in literature, MBR constitutes th
 ## SLATM and aSLATM
 Several versions of SLATM are available. The most concise \& vectorized version is obtained through `numpy` \& `itertools`.
 
+The prerequisite is to generate all possible types of many-body terms, each being characterized by a tuple of Z's. I.e., the unique 1-body terms are:
 ```python
-        self.zsu1 = list(np.unique(zs0)) 
-        self.zsu2 = list(itl.combinations_with_replacement(self.zsu1, 2))
-        self.zsu3 = list(itl.combinations_with_replacement(self.zsu1, 3))
+zsu1 = list(np.unique(zs)) 
+```
+Similarly, for 2- \& 3-body terms, the associated types are
+```python
+import itertools as ilt
+zsu2 = list(itl.combinations_with_replacement(zsu1, 2))
+zsu3 = list(itl.combinations_with_replacement(zsu1, 3))
+```
+E.g., for a molecule made up of `C` \& `H`, 
+```python
+zsu1=[ (1,), (6,) ]
+zsu2 = [(1, 1), (1, 6), (6, 6)]
+zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6), (6, 6, 6)]
 ```
 
 ### 2-body terms
@@ -21,29 +32,26 @@ xJ  = (zs0[ia0]*zs0[jas]) * (const/wdr)*np.exp(-0.5*( x[:, None]-ds_ij[None, :])
 ```
 then sum up the same atomic pair indicated by (Z_I, Z_J):
 ```
-        x1new = np.zeros((nza, ngx))
-        for jz, zj in enumerate(zsa):
-            lbs.append( (zj,) )
-            x1new[jz] += np.einsum('xi->x', xJ[:, zj==zs0[jas]])
+x1new = np.zeros((nza, ngx))
+for jz, zj in enumerate(zsa):
+    x1new[jz] += np.einsum('xi->x', xJ[:, zj==zs0[jas]])
 ```
 
 ### 3-body terms
 
-        The Axilrod–Teller potential is a three-body potential that results from a third-order perturbation correction to the attractive 
-        London dispersion interactions (instantaneous induced dipole-induced dipole)
+The Axilrod–Teller potential is a three-body potential that results from a third-order perturbation correction to the attractive 
+London dispersion interactions (instantaneous induced dipole-induced dipole)
 
-            {\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}
+{\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}
             V_{ijk}= E_{0} \left[
             \frac{1 + 3 \cos\gamma_{i} \cos\gamma_{j} \cos\gamma_{k}}{\left( r_{ij} r_{jk} r_{ik} \right)^3}
             \right]
-        where {\displaystyle r_{ij}}r_{ij} is the distance  between atoms {\displaystyle i}i and {\displaystyle j}j, and {\displaystyle \gamma _{i}}\gamma _{i} 
-        is the angle between the vectors {\displaystyle \mathbf {r} _{ij}}\mathbf{r}_{ij} and {\displaystyle \mathbf {r} _{ik}}\mathbf{r}_{ik}. 
-        The coefficient {\displaystyle E_{0}}E_{0} is positive and of the order {\displaystyle V\alpha ^{3}}V\alpha^{3}, where {\displaystyle V}V is 
-        the ionization energy and {\displaystyle \alpha }\alpha  is the mean atomic polarizability; the exact value of {\displaystyle E_{0}}E_{0} depends on 
-        the magnitudes of the dipole matrix elements and on the energies of the {\displaystyle p}p orbitals.
+where {\displaystyle r_{ij}}r_{ij} is the distance  between atoms {\displaystyle i}i and {\displaystyle j}j, and {\displaystyle \gamma _{i}}\gamma _{i} 
+is the angle between the vectors {\displaystyle \mathbf {r} _{ij}}\mathbf{r}_{ij} and {\displaystyle \mathbf {r} _{ik}}\mathbf{r}_{ik}. 
+The coefficient {\displaystyle E_{0}}E_{0} is positive and of the order {\displaystyle V\alpha ^{3}}V\alpha^{3}, where {\displaystyle V}V is 
+the ionization energy and {\displaystyle \alpha }\alpha  is the mean atomic polarizability; the exact value of {\displaystyle E_{0}}E_{0} depends on the magnitudes of the dipole matrix elements and on the energies of the {\displaystyle p}p orbitals.
 
 
-prefactor *= 
 ```python
 x = np.linspace(r0, rcut, ngx); xa = np.linspace(-wa/2.0, np.pi+wa/2., nga)
 znew = np.zeros((nab,nab, ngx,ngx,nga))
@@ -56,11 +64,11 @@ x3 = prefactor * (zs0[ia0]*zs0[jas]*zs0[kas]) * np.einsum('xj,yj,aj->xyaj', xJ, 
 
 At last, combine (sum up) the 3-body terms of the same type, as indicated by (Z_I, Z_J, Z_K),
 ```python
-        x3new = np.zeros((nzp, ngx,ngx,nga))
-        for zj,zk in zsp:
-            ft_jk = np.logical_and(zs0[jas]==zj,zs0[kas]==zk)
-            ft_kj = np.logical_and(zs0[jas]==zk,zs0[kas]==zj)
-            lbs.append( (zj,zk) )
-            ft = np.logical_or(ft_jk, ft_kj)
-            x3new[ zsp.index((zj,zk)) ] = fun('xyaj->xya', x3[:,:,:, ft])
+x3new = np.zeros((nzp, ngx,ngx,nga))
+for zj,zk in zsp:
+    ft_jk = np.logical_and(zs0[jas]==zj,zs0[kas]==zk)
+    ft_kj = np.logical_and(zs0[jas]==zk,zs0[kas]==zj)
+    lbs.append( (zj,zk) )
+    ft = np.logical_or(ft_jk, ft_kj)
+    x3new[ zsp.index((zj,zk)) ] = fun('xyaj->xya', x3[:,:,:, ft])
 ```
