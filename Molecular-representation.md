@@ -28,6 +28,7 @@ zsu3 = [(1, 1, 1), (1, 1, 6), (1, 6, 6), (6, 6, 6)]
 
 ### 2-body terms
 ```python
+x = np.linspace(r0, rcut, ngx); 
 xJ  = (zs0[ia0]*zs0[jas]) * (const/wdr)*np.exp(-0.5*( x[:, None]-ds_ij[None, :])**2/wdr**2) # of size (ngx, nb)
 ```
 then sum up the same atomic pair indicated by (Z_I, Z_J):
@@ -54,13 +55,13 @@ the ionization energy and {\displaystyle \alpha }\alpha  is the mean atomic pola
 
 
 ```python
-x = np.linspace(r0, rcut, ngx); xa = np.linspace(-wa/2.0, np.pi+wa/2., nga)
+xa = np.linspace(-wa/2.0, np.pi+wa/2., nga)
 znew = np.zeros((nab,nab, ngx,ngx,nga))
 const = 1./(np.sqrt(2*np.pi))
 xJ  = (const/wdr) * np.exp(-0.5*( x[:, None]-ds_ij[None, :])**2/wdr**2) # of size (ngx, nb)
 yK  = (const/wdr) * np.exp(-0.5*( x[:, None]-ds_ik[None, :])**2/wdr**2) # of size (ngx, nb)
 aJK = (const/wda) * np.exp(-0.5*(xa[:, None]-a_ijk[None, :])**2/wda**2) # size: (nga, nb)
-x3 = prefactor * (zs0[ia0]*zs0[jas]*zs0[kas]) * np.einsum('xj,yj,aj->xyaj', xJ, yK, aJK) ##################
+x3 = prefactor * (zs0[ia0]*zs0[jas]*zs0[kas]) * np.einsum('xj,yj,aj->xyaj', xJ, yK, aJK) 
 ```
 
 At last, combine (sum up) the 3-body terms of the same type, as indicated by (Z_I, Z_J, Z_K),
