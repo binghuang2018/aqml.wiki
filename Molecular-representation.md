@@ -44,10 +44,12 @@ Note that for the case of `zs[ia0]=6`, the 2-body term `(6,1)` is present, while
 The Axilrod–Teller potential is a three-body potential that results from a third-order perturbation correction to the attractive 
 London dispersion interactions (instantaneous induced dipole-induced dipole)
 
+<img src="https://render.githubusercontent.com/render/math?math=
 {\displaystyle V_{ijk}=E_{0}\left[{\frac {1+3\cos \gamma _{i}\cos \gamma _{j}\cos \gamma _{k}}{\left(r_{ij}r_{jk}r_{ik}\right)^{3}}}\right]}
             V_{ijk}= E_{0} \left[
             \frac{1 + 3 \cos\gamma_{i} \cos\gamma_{j} \cos\gamma_{k}}{\left( r_{ij} r_{jk} r_{ik} \right)^3}
-            \right]
+            \right]">
+
 where {\displaystyle r_{ij}}r_{ij} is the distance  between atoms {\displaystyle i}i and {\displaystyle j}j, and {\displaystyle \gamma _{i}}\gamma _{i} 
 is the angle between the vectors {\displaystyle \mathbf {r} _{ij}}\mathbf{r}_{ij} and {\displaystyle \mathbf {r} _{ik}}\mathbf{r}_{ik}. 
 The coefficient {\displaystyle E_{0}}E_{0} is positive and of the order {\displaystyle V\alpha ^{3}}V\alpha^{3}, where {\displaystyle V}V is 
