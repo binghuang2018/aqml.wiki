@@ -103,5 +103,5 @@ At last, combine (sum up) the 3-body terms of the same type, as indicated by (Z_
 x3new = np.zeros((len(zsu2), ngx,ngx,nga))
 for zj,zk in zsu2:
     ft = np.logical_or(np.logical_and(zs0[jas]==zj,zs0[kas]==zk), np.logical_and(zs0[jas]==zk,zs0[kas]==zj))
-    x3new[ zsu2.index((zj,zk)) ] = fun('xyaj->xya', x3[:,:,:, ft])
+    x3new[ zsu2.index((zj,zk)) ] = np.einsum('xyaj->xya', x3[:,:,:, ft])
 ```
